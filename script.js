@@ -89,7 +89,12 @@
         ? String(value)
         : value.toLocaleString("ru-RU", { maximumFractionDigits: 1 });
     }
-    return Math.round(value).toLocaleString("ru-RU");
+    return value.toLocaleString("ru-RU");
+  };
+
+  const roundRub = (value) => {
+    if (value < 100) return Math.round(value / 10) * 10;
+    return Math.round(value / 100) * 100;
   };
 
   const renderPrices = () => {
@@ -100,7 +105,7 @@
       if (!amountEl || !currEl || Number.isNaN(byn)) return;
 
       if (currency === "RUB") {
-        amountEl.textContent = formatAmount(byn * bynToRub, "RUB");
+        amountEl.textContent = formatAmount(roundRub(byn * bynToRub), "RUB");
         currEl.textContent = "RUB";
       } else {
         amountEl.textContent = formatAmount(byn, "BYN");
