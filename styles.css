@@ -171,6 +171,10 @@ ul {
   opacity: 1;
 }
 
+.nav-phone {
+  display: none;
+}
+
 .header-phone {
   font-weight: 700;
   font-size: 0.95rem;
@@ -896,19 +900,22 @@ ul {
     flex-direction: column;
     gap: 0;
     background: var(--bg-dark);
-    padding: 8px 0 16px;
+    padding: 8px 0 20px;
   }
 
   .header.is-open .nav a {
     padding: 14px 32px;
   }
 
-  .header.is-open .header-phone {
+  .header.is-open .nav-phone {
     display: block;
-    position: absolute;
-    top: calc(100% + 220px);
-    left: 32px;
-    padding-bottom: 20px;
+    margin-top: 8px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--white);
+    opacity: 1;
   }
 
   .nav-toggle {
